@@ -8,19 +8,33 @@ def calculate(expression):
         '+': operator.add,
         '-': operator.sub,
         '*': operator.mul,
-        '/': operator.truediv
+        '/': operator.truediv,
+        '**': operator.pow
     }
     try:
         parts = []
         num_str = ""
-        for char in expression:
-            if char.isdigit() or char == '.':
-                num_str += char
-            elif char in ops:
+        i = 0
+        while i < len(expression):
+            if expression[i].isdigit() or expression[i] == '.':
+                num_str += expression[i]
+                i += 1
+            else:
                 if num_str:
                     parts.append(float(num_str))
                     num_str = ""
-                parts.append(char)
+                
+                # Check for two-character operators first
+                two_char_op = expression[i:i+2]
+                if two_char_op in ops:
+                    parts.append(two_char_op)
+                    i += 2
+                elif expression[i] in ops: # Check for single-character operators
+                    parts.append(expression[i])
+                    i += 1
+                else:
+                    raise ValueError("Invalid character in expression")
+        
         if num_str:
             parts.append(float(num_str))
 

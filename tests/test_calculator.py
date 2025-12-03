@@ -19,3 +19,7 @@ def test_invalid_input():
 
 def test_division_by_zero():
     assert calculate("1/0") == float('inf')
+
+def test_exponentiation():
+    assert calculate("2**3") == 8
+    assert calculate("3**2") == 9
