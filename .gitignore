@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-selfcheck.json
+.tox/
+.nox/
+.eggs/
+*.egg-info/
+*.egg
+dist/
+build/
+*.so
+*.log
+.env
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+nosetests.xml
+coverage.xml
+*,cover
+*.log
+*.tmp
